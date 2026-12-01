@@ -93,6 +93,10 @@ Every dungeon uses the same fields, so pages look consistent:
    (`Language/*_US.bin`, `|`-separated text) and must be shown exactly as the game writes them.
    No abbreviations (write "Attribute Damage", never "AttrDmg") and never drop conditions
    such as "When ATK" / "When DEF".
+7. **The game folder is read-only.** The game is installed at `C:\MoveInteractive\DigimonRPG`.
+   Never create, edit, move or delete anything in it — only read from it.
+   The site's code must never depend on that path: data extracted from the game
+   goes into `src/data/`, and the site reads it only from there.
 
 ## Git
 - Small, focused commits with clear messages in English.
