@@ -14,6 +14,9 @@
 //   - April, pattern 6: "Shakomo" -> Shakomon
 //   - January, pattern 9: the PDF labels it "Day 8/19"; it is day 9
 //     (same as every other month, confirmed by the owner).
+//
+// February/March, April/October and June/December are identical in the
+// original source. This is intentional: the rotation was made by hand.
 
 export const STAGES = ['Rookie', 'Champion', 'Ultimate']
 export const ATTRIBUTES = ['Vaccine', 'Data', 'Virus']
