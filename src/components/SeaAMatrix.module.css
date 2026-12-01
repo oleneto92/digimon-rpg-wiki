@@ -1,0 +1,46 @@
+/* Mobile first: the grid fits a 320px-wide phone screen. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  border: 1px solid #8886;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+}
+
+.table thead th {
+  font-size: 0.85rem;
+}
+
+.table tbody th {
+  font-size: 0.85rem;
+  width: 5.5rem;
+}
+
+.location {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.digimon {
+  display: block;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+  .table th,
+  .table td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .digimon {
+    font-size: 0.9rem;
+  }
+}
