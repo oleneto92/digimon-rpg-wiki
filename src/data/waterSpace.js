@@ -23,6 +23,9 @@ export const ATTRIBUTES = ['Vaccine', 'Data', 'Virus']
 
 // The Digimon for each stage and attribute, in the same row/column order
 // as the matrix.
+// Intentional exception to the "game's own wording" rule, decided by the owner:
+// the game (Digimon_US.bin) writes "Whamon(Champion)" and "Marin Devimon".
+// Keep "Whamon" and "Marine Devimon" as in the source PDF. Do not "fix" them.
 export const SEA_A_DIGIMON = [
   ['Swimmon', 'Kamemon', 'Shakomon'],
   ['Whamon', 'Seadramon', 'Gekomon'],
