@@ -11,9 +11,13 @@ function Layout() {
         <Link to="/" className={styles.siteName}>
           Digimon RPG Wiki
         </Link>
-        <nav>
-          <NavLink to="/water-space" className={styles.navLink}>
-            Water Space
+        <nav className={styles.nav}>
+          {/* `end` makes Home active only on "/", not on every page. */}
+          <NavLink to="/" end className={styles.navLink}>
+            Home
+          </NavLink>
+          <NavLink to="/dungeons" className={styles.navLink}>
+            Dungeons
           </NavLink>
         </nav>
       </header>
