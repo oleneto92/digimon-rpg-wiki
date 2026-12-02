@@ -49,10 +49,18 @@ public/
 Fields follow the game's "Instance Dungeon" panel. Values come only from the game's
 text files or from a credited community guide. Anything not found stays empty
 (`''`, `null` or `[]`). Never invent values.
-- `id`, `name` (exactly as the game writes it)
+- `id`, `name`: dungeon names follow the **owner's list** (owner's decision), even where
+  the game spells them differently (e.g. "Waterspace Solo", not "Waterspace - SOLO").
+  Do not "fix" them.
 - `description`
 - `entryLocation`: `map`, `coordinates`, `npc`
-- `entryRequirements`: `gearScore`, `leaderLevel`, `entrants`, `requiredBit`, `entryItem`
+- `entryRequirements` (minimum values to enter):
+  - `eqptPoint`: the game calls it "EQPT Point" (the panel label says "Gear Score")
+  - `leaderLevel`, `requiredBit`, `tamerRank` (e.g. "Robust Tamer")
+  - `entrants`: `{ min, max }`
+  - `entryItem`: list of `{ name, quantity }`
+  - `otherConditions`: list of any other condition, in the game's wording
+- Coordinates and entry items: the owner will send them later from an in-game screen.
 - `finalBoss`, `middleBosses`, `hiddenBosses`: each boss is `{ name, mechanics }`
 - `rewards`: list of obtainable rewards
 - `floors`: ordered list of steps per floor, with optional map image
