@@ -9,7 +9,7 @@ export default {
   entryLocation: {
     map: "West of Square World",
     coordinates: "",
-    npc: ""
+    npc: "Pillar of Light"
   },
   entryRequirements: {
     eqptPoint: null,
@@ -19,9 +19,18 @@ export default {
       max: null
     },
     requiredBit: null,
-    entryItem: [],
+    entryItem: [
+      {
+        name: "Death-X-mon's Essence",
+        quantity: 1
+      }
+    ],
     tamerRank: "",
-    otherConditions: []
+    otherConditions: [
+      "Pillar of Light: 1 Death-X-mon's Essence moves you to the first floor.",
+      "Pillar of Light: 5 Death-X-mon's Essences move you to the second floor (Waterspace Undersea A).",
+      "Pillar of Light: 10 Death-X-mon's Essences move you to the last part of the dungeon (Waterspace Passage)."
+    ]
   },
   finalBoss: null,
   middleBosses: [],
@@ -30,9 +39,7 @@ export default {
   floors: [
     {
       name: "Waterspace Cave 1F",
-      steps: [
-        "Pillar of Light: Undersea requires 5 Death-X-mon's Essences (Teleport to Waterspace Undersea A). Passage requires 10 Death-X-mon's Essences (Teleport to Waterspace Passage). Death-X-mon's Essence is a Royal Base reward."
-      ],
+      steps: [],
       mapImage: null
     },
     {
