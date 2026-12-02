@@ -27,9 +27,9 @@ export default {
     ],
     tamerRank: "",
     otherConditions: [
-      "Pillar of Light: 1 Death-X-mon's Essence moves you to the first floor.",
-      "Pillar of Light: 5 Death-X-mon's Essences move you to the second floor (Waterspace Undersea A).",
-      "Pillar of Light: 10 Death-X-mon's Essences move you to the last part of the dungeon (Waterspace Passage)."
+      "Pillar of Light: 1 Death-X-mon's Essence moves you to Waterspace Cave 1F.",
+      "Pillar of Light: 5 Death-X-mon's Essences move you to Waterspace Undersea A.",
+      "Pillar of Light: 10 Death-X-mon's Essences move you to Waterspace Passage."
     ]
   },
   finalBoss: null,
