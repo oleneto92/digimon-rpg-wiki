@@ -46,14 +46,25 @@ public/
 ## Data model
 
 ### Dungeon guide (one file per dungeon in `src/data/dungeons/`)
-Every dungeon uses the same fields, so pages look consistent:
-- `id`, `name`
-- `entry`: required level, gear score, entry cost/materials, NPC or location,
-  party size, reset/cooldown, time limit
+Fields follow the game's "Instance Dungeon" panel. Values come only from the game's
+text files or from a credited community guide. Anything not found stays empty
+(`''`, `null` or `[]`). Never invent values.
+- `id`, `name`: dungeon names follow the **owner's list** (owner's decision), even where
+  the game spells them differently (e.g. "Waterspace Solo", not "Waterspace - SOLO").
+  Do not "fix" them.
+- `description`
+- `entryLocation`: `map`, `coordinates`, `npc`
+- `entryRequirements` (minimum values to enter):
+  - `eqptPoint`: the game calls it "EQPT Point" (the panel label says "Gear Score")
+  - `leaderLevel`, `requiredBit`, `tamerRank` (e.g. "Robust Tamer")
+  - `entrants`: `{ min, max }`
+  - `entryItem`: list of `{ name, quantity }`
+  - `otherConditions`: list of any other condition, in the game's wording
+- Coordinates and entry items: the owner will send them later from an in-game screen.
+- `finalBoss`, `middleBosses`, `hiddenBosses`: each boss is `{ name, mechanics }`
+- `rewards`: list of obtainable rewards
 - `floors`: ordered list of steps per floor, with optional map image
-- `bosses`: name and attack patterns / mechanics
-- `rewards`: normal-monster drops, boss drops, clear rewards
-- `credits`: list of the guide authors and where the guide came from (see "Credits" below)
+- `credits`: guide authors and source (see rule 3)
 - `status`: `complete` | `in-progress`
 
 ### Water Space calendar (`src/data/waterSpace.js`)
@@ -71,6 +82,13 @@ Every dungeon uses the same fields, so pages look consistent:
   Use the IANA timezone name, not a fixed UTC offset, so daylight saving time is handled.
   Keep the reset hour and timezone in one constant.
 - The date → pattern logic goes in `src/utils/`, as a pure function, with tests.
+
+### Waterspace vs Waterspace Solo
+- These are two different dungeons with different entry requirements
+  (separate files: `waterspace` and `waterspace-solo`).
+- The Water Space calendar (`src/data/waterSpace.js`: cave route and Sea A grid)
+  applies ONLY to Waterspace. Never show "Water Space today" on the
+  Waterspace Solo page, and never reuse the calendar for it.
 
 ## Rules that must never be broken
 1. **No game formulas shown explicitly anywhere on the site.** This is a condition from the game's
@@ -93,6 +111,10 @@ Every dungeon uses the same fields, so pages look consistent:
    (`Language/*_US.bin`, `|`-separated text) and must be shown exactly as the game writes them.
    No abbreviations (write "Attribute Damage", never "AttrDmg") and never drop conditions
    such as "When ATK" / "When DEF".
+7. **The game folder is read-only.** The game is installed at `C:\MoveInteractive\DigimonRPG`.
+   Never create, edit, move or delete anything in it — only read from it.
+   The site's code must never depend on that path: data extracted from the game
+   goes into `src/data/`, and the site reads it only from there.
 
 ## Git
 - Small, focused commits with clear messages in English.
