@@ -30,7 +30,9 @@ export default {
   floors: [
     {
       name: "Waterspace Cave 1F",
-      steps: [],
+      steps: [
+        "Pillar of Light: Undersea requires 5 Death-X-mon's Essences (Teleport to Waterspace Undersea A). Passage requires 10 Death-X-mon's Essences (Teleport to Waterspace Passage). Death-X-mon's Essence is a Royal Base reward."
+      ],
       mapImage: null
     },
     {

@@ -28,7 +28,9 @@ export default {
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
-  rewards: [],
+  rewards: [
+    "Death-X-mon's Essence"
+  ],
   floors: [
     {
       name: "Royal Base 1F",

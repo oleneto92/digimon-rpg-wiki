@@ -9,18 +9,23 @@ export default {
   entryLocation: {
     map: "",
     coordinates: "",
-    npc: ""
+    npc: "Deramon"
   },
   entryRequirements: {
     eqptPoint: null,
-    leaderLevel: null,
+    leaderLevel: 140,
     entrants: {
       min: null,
       max: null
     },
     requiredBit: null,
-    entryItem: [],
-    tamerRank: "",
+    entryItem: [
+      {
+        name: "Forest Terminal Ticket",
+        quantity: 1
+      }
+    ],
+    tamerRank: "Robust Tamer",
     otherConditions: []
   },
   finalBoss: null,

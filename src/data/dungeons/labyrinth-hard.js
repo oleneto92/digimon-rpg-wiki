@@ -28,7 +28,10 @@ export default {
     tamerRank: "",
     otherConditions: []
   },
-  finalBoss: null,
+  finalBoss: {
+    name: "Barbamon",
+    mechanics: []
+  },
   middleBosses: [],
   hiddenBosses: [],
   rewards: [],
