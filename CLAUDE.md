@@ -116,6 +116,13 @@ text files or from a credited community guide. Anything not found stays empty
    The site's code must never depend on that path: data extracted from the game
    goes into `src/data/`, and the site reads it only from there.
 
+## Environment
+- This computer runs **Windows PowerShell 5.1**, which breaks arguments that contain
+  double quotes when passing them to programs like `git` and `gh`.
+- Always write commit messages and PR descriptions to a temporary file **outside the
+  project**, then use `git commit -F <file>` and `gh pr create --body-file <file>`.
+  Never pass them inline with `-m` or `--body`.
+
 ## Git
 - Small, focused commits with clear messages in English.
 - Ask before pushing, deleting files, or changing the deploy setup.
