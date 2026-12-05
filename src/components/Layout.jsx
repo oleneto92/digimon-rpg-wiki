@@ -19,6 +19,9 @@ function Layout() {
           <NavLink to="/dungeons" className={styles.navLink}>
             Dungeons
           </NavLink>
+          <NavLink to="/calculator" className={styles.navLink}>
+            Calculator
+          </NavLink>
         </nav>
       </header>
 

@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
+import CalculatorPage from './pages/CalculatorPage.jsx'
 import DungeonListPage from './pages/DungeonListPage.jsx'
 import DungeonPage from './pages/DungeonPage.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -17,6 +18,7 @@ function App() {
         {/* ":id" is a URL parameter: /dungeons/waterspace gives id = "waterspace". */}
         <Route path="/dungeons/:id" element={<DungeonPage />} />
         <Route path="/water-space" element={<WaterSpaceTodayPage />} />
+        <Route path="/calculator" element={<CalculatorPage />} />
         {/* "*" matches any other URL. */}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
