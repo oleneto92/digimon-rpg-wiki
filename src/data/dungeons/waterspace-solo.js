@@ -23,6 +23,7 @@ export default {
     tamerRank: "",
     otherConditions: []
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
@@ -31,14 +32,20 @@ export default {
     {
       name: "Waterspace Cave - SOLO",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Waterspace Undersea - SOLO",
       steps: [],
+      bosses: [],
       mapImage: null
     }
   ],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

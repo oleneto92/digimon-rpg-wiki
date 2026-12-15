@@ -17,6 +17,14 @@
   margin-top: 1.5rem;
 }
 
+.floor {
+  margin-top: 1.5rem;
+}
+
+.floor h3 {
+  margin-bottom: 0.5rem;
+}
+
 /* The Water Space today box stands out, since it changes every day. */
 .highlight {
   padding: 0.5rem 0.25rem;

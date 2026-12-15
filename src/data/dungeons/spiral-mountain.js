@@ -33,6 +33,7 @@ export default {
       "Hold 15 each of Ground Zeroes."
     ]
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
@@ -41,24 +42,32 @@ export default {
     {
       name: "Spiral Mountain 1",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Spiral Mountain 2",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Spiral Mountain 3",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Spiral Mountain 4",
       steps: [],
+      bosses: [],
       mapImage: null
     }
   ],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

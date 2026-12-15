@@ -23,6 +23,7 @@ export default {
     tamerRank: "",
     otherConditions: []
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
@@ -31,34 +32,44 @@ export default {
     {
       name: "Underground Passage - HARD B1F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Underground Passage - HARD B2F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Underground Passage - HARD B3F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Underground Passage - HARD B4F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Underground Passage - HARD B5F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Underground Passage - HARD B6F",
       steps: [],
+      bosses: [],
       mapImage: null
     }
   ],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

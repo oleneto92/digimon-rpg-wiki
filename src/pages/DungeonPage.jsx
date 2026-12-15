@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router'
+import GuideImage from '../components/GuideImage.jsx'
+import SeaAReference from '../components/SeaAReference.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import WaterSpaceToday from '../components/WaterSpaceToday.jsx'
 import { DUNGEONS } from '../data/dungeons/index.js'
@@ -9,26 +11,56 @@ import styles from './DungeonPage.module.css'
 // Waterspace Solo (CLAUDE.md), so we check the exact id.
 const WATER_SPACE_TODAY_DUNGEON_ID = 'waterspace'
 
+// Boss names with their mechanics. Used by the boss sections and by each floor.
+function BossList({ bosses }) {
+  return (
+    <ul>
+      {bosses.map((boss) => (
+        <li key={boss.name}>
+          <strong>{boss.name}</strong>
+          {boss.mechanics.length > 0 && (
+            <ul>
+              {boss.mechanics.map((mechanic) => (
+                <li key={mechanic}>{mechanic}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 // One boss section (final, middle or hidden). Hidden when there are no bosses.
 function BossSection({ title, bosses }) {
   if (bosses.length === 0) return null
   return (
     <section className={styles.section}>
       <h2>{title}</h2>
-      <ul>
-        {bosses.map((boss) => (
-          <li key={boss.name}>
-            <strong>{boss.name}</strong>
-            {boss.mechanics.length > 0 && (
-              <ul>
-                {boss.mechanics.map((mechanic) => (
-                  <li key={mechanic}>{mechanic}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
+      <BossList bosses={bosses} />
+    </section>
+  )
+}
+
+// One floor: its map, the steps in order and the bosses found there.
+function Floor({ floor }) {
+  return (
+    <section className={styles.floor}>
+      <h3>{floor.name}</h3>
+      {floor.mapImage && <GuideImage image={floor.mapImage} />}
+      {floor.steps.length > 0 && (
+        <ol>
+          {floor.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
+      {floor.bosses.length > 0 && (
+        <>
+          <h4>Bosses</h4>
+          <BossList bosses={floor.bosses} />
+        </>
+      )}
     </section>
   )
 }
@@ -75,6 +107,8 @@ function DungeonPage() {
         <section className={`${styles.section} ${styles.highlight}`}>
           <h2>Water Space today</h2>
           <WaterSpaceToday headingLevel={3} />
+          <h3>Sea A Digimon</h3>
+          <SeaAReference />
         </section>
       )}
 
@@ -110,6 +144,20 @@ function DungeonPage() {
               ))}
             </ul>
           )}
+          {dungeon.images.entry.map((image) => (
+            <GuideImage key={image.src} image={image} />
+          ))}
+        </section>
+      )}
+
+      {dungeon.tips.length > 0 && (
+        <section className={styles.section}>
+          <h2>Tips</h2>
+          <ul>
+            {dungeon.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -125,26 +173,18 @@ function DungeonPage() {
               <li key={reward}>{reward}</li>
             ))}
           </ul>
+          {dungeon.images.rewards.map((image) => (
+            <GuideImage key={image.src} image={image} />
+          ))}
         </section>
       )}
 
       {dungeon.floors.length > 0 && (
         <section className={styles.section}>
           <h2>Floors</h2>
-          <ol>
-            {dungeon.floors.map((floor) => (
-              <li key={floor.name}>
-                {floor.name}
-                {floor.steps.length > 0 && (
-                  <ol>
-                    {floor.steps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-                )}
-              </li>
-            ))}
-          </ol>
+          {dungeon.floors.map((floor) => (
+            <Floor key={floor.name} floor={floor} />
+          ))}
         </section>
       )}
 
@@ -154,7 +194,9 @@ function DungeonPage() {
         {dungeon.credits.length > 0 ? (
           <ul>
             {dungeon.credits.map((credit) => (
-              <li key={credit}>{credit}</li>
+              <li key={credit.text}>
+                {credit.url ? <a href={credit.url}>{credit.text}</a> : credit.text}
+              </li>
             ))}
           </ul>
         ) : (
