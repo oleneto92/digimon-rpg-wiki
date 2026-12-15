@@ -28,6 +28,7 @@ export default {
     tamerRank: "",
     otherConditions: []
   },
+  tips: [],
   finalBoss: {
     name: "Barbamon",
     mechanics: []
@@ -39,19 +40,26 @@ export default {
     {
       name: "Labyrinth HARD - 1F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Labyrinth HARD - 2F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Labyrinth HARD - 3F",
       steps: [],
+      bosses: [],
       mapImage: null
     }
   ],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

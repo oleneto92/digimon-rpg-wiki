@@ -30,11 +30,16 @@ export default {
       "Not in a party."
     ]
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
   rewards: [],
   floors: [],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

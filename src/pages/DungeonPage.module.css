@@ -17,7 +17,12 @@
   margin-top: 1.5rem;
 }
 
-/* The Water Space today box stands out, since it changes every day. */
+/* Keeps the paragraph breaks written in the data. */
+.overview {
+  white-space: pre-line;
+}
+
+/* The Answers of the Day box stands out, since it changes every day. */
 .highlight {
   padding: 0.5rem 0.25rem;
   border: 1px solid #8886;

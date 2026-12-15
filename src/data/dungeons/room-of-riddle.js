@@ -28,11 +28,16 @@ export default {
     tamerRank: "",
     otherConditions: []
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
   rewards: [],
   floors: [],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

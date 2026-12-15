@@ -30,11 +30,16 @@ export default {
       "Leader Digimon must not overlap each other."
     ]
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
   rewards: [],
   floors: [],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }

@@ -61,10 +61,16 @@ text files or from a credited community guide. Anything not found stays empty
   - `entryItem`: list of `{ name, quantity }`
   - `otherConditions`: list of any other condition, in the game's wording
 - Coordinates and entry items: the owner will send them later from an in-game screen.
+- `tips`: list of general advice for the whole dungeon
 - `finalBoss`, `middleBosses`, `hiddenBosses`: each boss is `{ name, mechanics }`
+  (`mechanics` is a list)
 - `rewards`: list of obtainable rewards
-- `floors`: ordered list of steps per floor, with optional map image
-- `credits`: guide authors and source (see rule 3)
+- `floors`: ordered list of `{ name, steps, bosses, mapImage }`. `bosses` uses the same
+  shape as above; `mapImage` is an image or `null`
+- `images`: `{ entry, rewards }`, lists of images for those two sections
+- Every image is `{ src, alt, caption, width, height }`, a `.webp` file in
+  `public/images/dungeons/<id>/`
+- `credits`: guide authors and sources as `{ text, url }` (`url` may be `null`; see rule 3)
 - `status`: `complete` | `in-progress`
 
 ### Water Space calendar (`src/data/waterSpace.js`)

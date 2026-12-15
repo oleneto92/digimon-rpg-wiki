@@ -1,0 +1,17 @@
+.figure {
+  margin: 1rem 0;
+}
+
+/* Shrinks to fit a phone, but never grows past the real size of the file. */
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.caption {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

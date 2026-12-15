@@ -25,6 +25,7 @@ export default {
       "All party members must have a teleporter corresponding to each floor."
     ]
   },
+  tips: [],
   finalBoss: null,
   middleBosses: [],
   hiddenBosses: [],
@@ -35,19 +36,26 @@ export default {
     {
       name: "Royal Base 1F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Royal Base 2F",
       steps: [],
+      bosses: [],
       mapImage: null
     },
     {
       name: "Royal Base 3F",
       steps: [],
+      bosses: [],
       mapImage: null
     }
   ],
+  images: {
+    entry: [],
+    rewards: []
+  },
   credits: [],
   status: "in-progress"
 }
