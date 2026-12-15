@@ -11,7 +11,8 @@ export default {
   id: 'waterspace',
   name: 'Waterspace',
   description:
-    "Intelligence reports that Leviamon is lurking deep within the Waterspace. With power great enough to bring about the world's destruction, it must be stopped at all costs.",
+    "Waterspace is a five-floor underwater dungeon entered from Royal Base. The first two floors are cave 'pick the right way' puzzles, the middle two are undersea silhouette/boss gauntlets, and the fifth is a straight passage that ends with the Leviamon boss.\n\n" +
+    "Each floor has its own timer, but running out doesn't kick you — it just changes what you face. Bring a team that can identify enemies on sight and burst bosses down quickly.",
   entryLocation: {
     map: 'West of Square World',
     coordinates: '(102,13)',
@@ -40,28 +41,22 @@ export default {
     ],
   },
   tips: [
-    "Waterspace is a five-floor underwater dungeon entered from Royal Base. The first two floors are cave 'pick the right way' puzzles, the middle two are undersea silhouette/boss gauntlets, and the fifth is a straight passage that ends with the Leviamon boss.",
-    "Each floor has its own timer, but running out doesn't kick you — it just changes what you face.",
-    'Bring a team that can identify enemies on sight and burst bosses down quickly.',
     "Death-X-mon's Essence: combine 10 Piece of Death-X-mon's Essence farmed on Royal Base 1F into 1, or get it directly by defeating Death-X-mon on Royal Base 3F.",
     'Press W (or click the world map) to open the Instance Dungeon UI and check the entry requirements.',
   ],
   finalBoss: {
     name: 'Leviamon',
-    mechanics: [
-      'You fight Leviamon twice: the first is a clone, the second is the real Leviamon.',
-      'Read the options carefully and choose "I don\'t need it. (Fight with Leviamon)" for the second battle. "Thank you. (Leave the Dungeon)" ends the run.',
-    ],
+    mechanics: ['5th floor. You fight it twice: the first is a clone.'],
   },
   middleBosses: [],
   hiddenBosses: [
     {
       name: 'Rust Tyranomon',
-      mechanics: ['Found on one of the 7 pathways of the 2nd floor (Waterspace Cave B1).'],
+      mechanics: ['2nd floor, on one of the 7 pathways.'],
     },
     {
       name: 'Ranamon',
-      mechanics: ['Last boss of the 4th floor (Waterspace Undersea B).'],
+      mechanics: ['Last boss of the 4th floor.'],
     },
   ],
   rewards: [
@@ -85,9 +80,9 @@ export default {
   ],
   floors: [
     {
-      name: 'Waterspace Cave 1F',
+      name: '1st Floor',
       steps: [
-        "1F is a 'No Answer' cave puzzle: the leader checks the cave entrances one by one until they find the right cave. It stays the same from one server reset until the next (see Water Space today).",
+        "1F is a 'No Answer' cave puzzle: the leader checks the cave entrances one by one until they find the right cave. It stays the same from one server reset until the next (see Answers of the Day).",
         'A wrong cave = you fight a Gigasmon miniboss and get teleported to one of the alphabetic caves (A, B, C or D) at random.',
         'When the leader finds the right cave, everyone is sent down one straight path. All members must go through the portal to reach 2F.',
       ],
@@ -102,7 +97,7 @@ export default {
       },
     },
     {
-      name: 'Waterspace Cave B1',
+      name: '2nd Floor',
       steps: [
         "You land at the Terriermon NPC (marked START on the map). The 'right way' is different every single time you enter Waterspace.",
         'Rust Tyranomon hunt: split the 7 pathways among the party (e.g. A checks 1–2, B checks 3–4, C checks 5–6, D checks 7). Whoever finds Rust Tyranomon calls out its pathway, and the leader goes there and engages it.',
@@ -120,11 +115,11 @@ export default {
       },
     },
     {
-      name: 'Waterspace Undersea A',
+      name: '3rd Floor',
       steps: [
-        "'No Answer' silhouette mechanic: the leader stays at the start while each member checks one pathway at a time. A member can't leave a pathway until the leader fights one of the bosses on it.",
+        "Now you're underwater (Undersea A). 'No Answer' silhouette mechanic: the leader stays at the start while each member checks one pathway at a time. A member can't leave a pathway until the leader fights one of the bosses on it.",
         'Members report the silhouette of the Digimon they find. Terriermon at the start gives the leader the first hint (which pathway holds a Digimon matching it).',
-        'With a hint, the leader simply moves to the pathway whose Digimon matches it. The 9 possible Digimon and their locations are listed in Water Space today, at the top of this page.',
+        'With a hint, the leader simply moves to the pathway whose Digimon matches it. The 9 possible Digimon and their positions are listed in Answers of the Day.',
         'Answer 2 questions correctly to proceed to 4F.',
       ],
       bosses: [],
@@ -138,7 +133,7 @@ export default {
       },
     },
     {
-      name: 'Waterspace Undersea B',
+      name: '4th Floor',
       steps: [
         'Undersea B is a boss gauntlet: the leader moves to each boss pictured on the map.',
         'Every boss applies its own debuff, which is removed when you enter the next boss fight.',
@@ -202,18 +197,14 @@ export default {
       },
     },
     {
-      name: 'Waterspace Passage',
+      name: '5th Floor',
       steps: [
-        '5F is a straight line. Party members should NOT move if possible (it reduces a bug that can stop the party from reaching the boss room).',
+        "5F is the 'Waterspace Passage' — a straight line. Party members should NOT move if possible (it reduces a bug that can stop the party from reaching the boss room).",
         'The leader walks straight ahead and fights 3 minibosses: 2 Tonosama Gekomon and 1 Jumbo Gamemon.',
-        "Once the minibosses are down you're teleported to the Leviamon boss room.",
+        "Once the minibosses are down you're teleported to the Leviamon boss room (Waterspace Boss's Room).",
+        'You fight Leviamon TWICE: the first is a clone, the second is the real Leviamon. Read the options carefully and don\'t click the wrong button: "I don\'t need it. (Fight with Leviamon)" starts the second battle, "Thank you. (Leave the Dungeon)" leaves.',
+        "Loot: Leviamon drops the Digimental of the Deep Sea, the D-ark of Envy, and Leviamon's Essence (the Waterspace essence-shop currency).",
       ],
-      bosses: [],
-      mapImage: null,
-    },
-    {
-      name: "Waterspace Boss's Room",
-      steps: ['Fight Leviamon twice (see Final Boss).'],
       bosses: [],
       mapImage: null,
     },
@@ -260,11 +251,12 @@ export default {
     ],
   },
   credits: [
-    { text: 'Floor mechanics: community written guide (player-tested).', url: null },
-    { text: 'Dungeon guide infographic by NaiNaiDa.', url: null },
+    {
+      text: 'Floor mechanics and Undersea B (4F) map: Digimon RPG community on Discord (player-tested).',
+      url: null,
+    },
     { text: 'Undersea A (3F) map by BJ Resa.', url: null },
-    { text: 'Undersea B (4F) map: community (author unknown).', url: null },
-    { text: 'Helper · Digimon RPG — Waterspace', url: 'https://digimonrpghelper.com/' },
+    { text: 'Dungeon guide infographic by NaiNaiDa.', url: null },
     {
       text: 'If you are the author of any content here and want it removed or credited differently, please open an issue on our GitHub.',
       url: 'https://github.com/oleneto92/digimon-rpg-wiki/issues',

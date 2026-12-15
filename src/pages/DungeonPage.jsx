@@ -1,15 +1,14 @@
 import { Link, useParams } from 'react-router'
+import AnswersOfTheDay from '../components/AnswersOfTheDay.jsx'
 import GuideImage from '../components/GuideImage.jsx'
-import SeaAReference from '../components/SeaAReference.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
-import WaterSpaceToday from '../components/WaterSpaceToday.jsx'
 import { DUNGEONS } from '../data/dungeons/index.js'
 import { getRequirementRows } from '../utils/dungeon.js'
 import styles from './DungeonPage.module.css'
 
 // The calendar is valid ONLY for the normal Waterspace, never for
 // Waterspace Solo (CLAUDE.md), so we check the exact id.
-const WATER_SPACE_TODAY_DUNGEON_ID = 'waterspace'
+const DAILY_ANSWERS_DUNGEON_ID = 'waterspace'
 
 // Boss names with their mechanics. Used by the boss sections and by each floor.
 function BossList({ bosses }) {
@@ -31,22 +30,22 @@ function BossList({ bosses }) {
   )
 }
 
-// One boss section (final, middle or hidden). Hidden when there are no bosses.
-function BossSection({ title, bosses }) {
+// One boss group (final, middle or hidden). Hidden when there are no bosses.
+function BossGroup({ title, bosses }) {
   if (bosses.length === 0) return null
   return (
-    <section className={styles.section}>
-      <h2>{title}</h2>
+    <>
+      <h3>{title}</h3>
       <BossList bosses={bosses} />
-    </section>
+    </>
   )
 }
 
 // One floor: its map, the steps in order and the bosses found there.
 function Floor({ floor }) {
   return (
-    <section className={styles.floor}>
-      <h3>{floor.name}</h3>
+    <section className={styles.section}>
+      <h2>{floor.name}</h2>
       {floor.mapImage && <GuideImage image={floor.mapImage} />}
       {floor.steps.length > 0 && (
         <ol>
@@ -57,7 +56,7 @@ function Floor({ floor }) {
       )}
       {floor.bosses.length > 0 && (
         <>
-          <h4>Bosses</h4>
+          <h3>Bosses</h3>
           <BossList bosses={floor.bosses} />
         </>
       )}
@@ -88,7 +87,7 @@ function DungeonPage() {
     { label: 'NPC', value: entryLocation.npc },
   ].filter((row) => row.value)
   const requirementRows = getRequirementRows(entryRequirements)
-  const hasRequirements = requirementRows.length > 0 || entryRequirements.otherConditions.length > 0
+  const entryRows = [...locationRows, ...requirementRows]
 
   return (
     <article>
@@ -101,73 +100,63 @@ function DungeonPage() {
         <StatusBadge status={dungeon.status} />
       </header>
 
-      {dungeon.description && <p>{dungeon.description}</p>}
-
-      {dungeon.id === WATER_SPACE_TODAY_DUNGEON_ID && (
-        <section className={`${styles.section} ${styles.highlight}`}>
-          <h2>Water Space today</h2>
-          <WaterSpaceToday headingLevel={3} />
-          <h3>Sea A Digimon</h3>
-          <SeaAReference />
+      {/* Section order follows the owner's guide document. */}
+      {dungeon.description && (
+        <section className={styles.section}>
+          <h2>Overview</h2>
+          <p className={styles.overview}>{dungeon.description}</p>
         </section>
       )}
 
-      {locationRows.length > 0 && (
-        <section className={styles.section}>
-          <h2>Entry Location</h2>
-          <dl className={styles.details}>
-            {locationRows.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {hasRequirements && (
-        <section className={styles.section}>
-          <h2>Entry Requirements</h2>
-          <dl className={styles.details}>
-            {requirementRows.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {entryRequirements.otherConditions.length > 0 && (
-            <ul>
-              {entryRequirements.otherConditions.map((condition) => (
-                <li key={condition}>{condition}</li>
-              ))}
-            </ul>
-          )}
-          {dungeon.images.entry.map((image) => (
-            <GuideImage key={image.src} image={image} />
+      <section className={styles.section}>
+        <h2>Entry &amp; Requirements</h2>
+        <dl className={styles.details}>
+          {entryRows.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
           ))}
-        </section>
-      )}
-
-      {dungeon.tips.length > 0 && (
-        <section className={styles.section}>
-          <h2>Tips</h2>
+        </dl>
+        {entryRequirements.otherConditions.length > 0 && (
           <ul>
-            {dungeon.tips.map((tip) => (
-              <li key={tip}>{tip}</li>
+            {entryRequirements.otherConditions.map((condition) => (
+              <li key={condition}>{condition}</li>
             ))}
           </ul>
+        )}
+        {dungeon.images.entry.map((image) => (
+          <GuideImage key={image.src} image={image} />
+        ))}
+        {dungeon.tips.length > 0 && (
+          <>
+            <h3>Tips</h3>
+            <ul>
+              {dungeon.tips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        <BossGroup title="Final Boss" bosses={dungeon.finalBoss ? [dungeon.finalBoss] : []} />
+        <BossGroup title="Middle Boss" bosses={dungeon.middleBosses} />
+        <BossGroup title="Hidden Boss" bosses={dungeon.hiddenBosses} />
+      </section>
+
+      {dungeon.id === DAILY_ANSWERS_DUNGEON_ID && (
+        <section className={`${styles.section} ${styles.highlight}`}>
+          <h2>Answers of the Day</h2>
+          <AnswersOfTheDay />
         </section>
       )}
 
-      <BossSection title="Final Boss" bosses={dungeon.finalBoss ? [dungeon.finalBoss] : []} />
-      <BossSection title="Middle Boss" bosses={dungeon.middleBosses} />
-      <BossSection title="Hidden Boss" bosses={dungeon.hiddenBosses} />
+      {dungeon.floors.map((floor) => (
+        <Floor key={floor.name} floor={floor} />
+      ))}
 
       {dungeon.rewards.length > 0 && (
         <section className={styles.section}>
-          <h2>Obtainable Rewards</h2>
+          <h2>Rewards</h2>
           <ul>
             {dungeon.rewards.map((reward) => (
               <li key={reward}>{reward}</li>
@@ -179,18 +168,9 @@ function DungeonPage() {
         </section>
       )}
 
-      {dungeon.floors.length > 0 && (
-        <section className={styles.section}>
-          <h2>Floors</h2>
-          {dungeon.floors.map((floor) => (
-            <Floor key={floor.name} floor={floor} />
-          ))}
-        </section>
-      )}
-
       {/* Credits are always shown, at the end of the page (CLAUDE.md rule 3). */}
       <section className={`${styles.section} ${styles.credits}`}>
-        <h2>Credits</h2>
+        <h2>Sources &amp; Credits</h2>
         {dungeon.credits.length > 0 ? (
           <ul>
             {dungeon.credits.map((credit) => (

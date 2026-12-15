@@ -2,7 +2,7 @@ import { ATTRIBUTES, SEA_A_BEHAVIORS, SEA_A_DIGIMON, STAGES } from '../data/wate
 import styles from './SeaAReference.module.css'
 
 // What each of the 9 Sea A Digimon does in battle. It has no location numbers
-// on purpose: those change every day and are shown by WaterSpaceToday.
+// on purpose: those change every day and are shown by AnswersOfTheDay.
 function SeaAReference() {
   return (
     <table className={styles.table}>
