@@ -32,6 +32,22 @@ export const SEA_A_DIGIMON = [
   ['Hisyaryumon', 'Mega Seadramon', 'Marine Devimon'],
 ]
 
+// How each Digimon behaves in battle, in the same row/column order as above.
+// Source: the community guide credited on the Waterspace page.
+export const SEA_A_BEHAVIORS = [
+  [
+    'Misses on its 1st, 4th, 7th attack (M−A−A−M−A−A…)',
+    'Misses on its 1st, 3rd, 5th attack (M−A−M−A…)',
+    "Becomes 'Hard' and reduces the damage it takes",
+  ],
+  ['No special behavior', 'No special behavior', 'No special behavior'],
+  [
+    'No special behavior',
+    'Ignores Provocation, attacks the last hitter',
+    'Ignores Provocation, attacks the last hitter',
+  ],
+]
+
 // The 9 day-groups are the same every month and together cover days 1–31.
 const DAY_GROUPS = [
   [1, 10, 11, 12, 21, 23],

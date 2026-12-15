@@ -1,0 +1,21 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem;
+  border: 1px solid #8886;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Stage and attribute, on their own line under the name. */
+.type {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
